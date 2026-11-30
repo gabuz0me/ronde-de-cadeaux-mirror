@@ -15,6 +15,14 @@
 
 </div>
 
+- `0.0.1`:
+    - I accept going version `0.0.1`
+    - Options in the CLI are definitive(!?)
+    - Messages and translation
+
+- `0.0.0dev6`:
+    - Cosmetic changes
+
 - `0.0.0dev5`:
     - Python 3.14
     - CLI options renamed
@@ -51,6 +59,14 @@
 <img src="https://upload.wikimedia.org/wikipedia/commons/f/f0/Flag_of_French_language.svg" height="30" alt="FR"/>
 
 </div>
+
+- `0.0.1`:
+    - J'assume de passer en `0.0.1`
+    - Options dans la CLI définitives !?
+    - Messages et traduction
+
+- `0.0.0dev6`:
+    - Changement cosmétiques
 
 - `0.0.0dev5`:
     - Python 3.14
