@@ -47,11 +47,11 @@ def format_message_people(gifter: PersonLike, giftee: PersonLike, template_messa
         _DefaultFormatter(
             {
                 "gifter_id": gifter.id,
-                "gifter_name": gifter.name,
+                "gifter_name": gifter.display_name,
                 "gifter_nickname": gifter.nickname,
                 "gifter_email": gifter.email,
                 "giftee_id": giftee.id,
-                "giftee_name": giftee.name,
+                "giftee_name": giftee.display_name,
                 "giftee_nickname": giftee.nickname,
                 "giftee_email": giftee.email,
             }

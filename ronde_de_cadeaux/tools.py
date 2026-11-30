@@ -1,7 +1,9 @@
 """Boîte à outils."""
 
+import os
 import random
 from enum import Enum, IntEnum, auto
+from functools import cache
 from random import sample
 from shutil import get_terminal_size
 from textwrap import dedent, fill
@@ -130,3 +132,19 @@ def fill_dedent(text: str) -> str:
     return "\n\n".join(
         [fill(dedent(paragraph), width=get_terminal_size().columns, break_on_hyphens=False) for paragraph in text.split("\n\n")]
     )
+
+
+@cache
+def env_no_color_set() -> bool:
+    """Est-ce que `NO_COLOR` a une valeur nous permettant de dire qu'elle est activée ?
+
+    On se base sur le comportement de `argparse`, càd si la variable est a une valeur (même 0)
+    on considère qu'elle est activée.
+    """  # noqa
+    return os.environ.get("NO_COLOR", "") != ""
+
+
+@cache
+def env_ronde_debug_set() -> bool:
+    """Est-ce que `RONDE_DEBUG` a une valeur nous permettant de dire qu'elle est activée ?"""  # noqa
+    return os.environ.get("RONDE_DEBUG", "0") != "0"

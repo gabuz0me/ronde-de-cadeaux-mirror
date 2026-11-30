@@ -178,9 +178,6 @@ msgstr ""
 msgid "non conforme au schéma"
 msgstr ""
 
-msgid "voir la documentation pour le schéma"
-msgstr ""
-
 msgid ""
 "            Ce programme permet de générer un tirage de gens à qui offrir\n"
 "            des cadeaux en prenant en compte un système de contraintes\n"
@@ -193,36 +190,37 @@ msgstr ""
 msgid "affiche le numéro de version et termine le programme"
 msgstr ""
 
-msgid "active le mode verbeux"
+msgid "mode verbeux"
 msgstr ""
 
-msgid "réduit les messages affichés"
+msgid "mode silencieux"
 msgstr ""
 
-msgid "envoie un courriel de test via l'adresse expéditrice pour vérifier la configuration du serveur de messagerie"
-msgstr ""
-
-#, python-format
-msgid "fichier de configuration du serveur de messagerie pour l'envoi des courriels, %(see_schema)s"
+msgid "fichier de description des personnes (YAML ou CSV)"
 msgstr ""
 
 msgid "FICHIER"
 msgstr ""
 
-msgid "fichier de gabarit du message envoyé par courriel (HTML ou texte, voir la documentation pour le formatage)"
+msgid ""
+"            action : Envoie le tirage par courriel aux participant·e·s selon les paramètres\n"
+"            contenus dans le fichier de configuration du serveur de messagerie\n"
+"            "
 msgstr ""
 
-#, python-format
-msgid "fichier de configuration des personnes (YAML ou CSV, %(see_schema)s)"
+msgid "modifie le comportement de --email, envoie un courriel de test pour vérifier la configuration"
 msgstr ""
 
-msgid "affiche la ronde calculée"
+msgid "fichier de gabarit du message envoyé par courriel (HTML ou texte)"
 msgstr ""
 
-msgid "fichier dans lequel exporter le tirage"
+msgid "action : Affiche le tirage"
 msgstr ""
 
-msgid "force l'écriture dans le fichier de sortie, même si celui-ci existe déjà"
+msgid "action : Exporte le tirage dans un fichier"
+msgstr ""
+
+msgid "force l'écriture dans le fichier de sortie"
 msgstr ""
 
 msgid "graine aléatoire pour le tirage"
@@ -232,16 +230,16 @@ msgid "GRAINE"
 msgstr ""
 
 msgid ""
-"            L'option --email-config nécessite qu'un fichier de gabarit de\n"
-"            message soit passé avec --message.\n"
+"            L'option --email nécessite qu'un gabarit de courriel soit passé\n"
+"            avec --template si la connexion n'est pas testée avec --test-email.\n"
 "\n"
-"            Si l'option --test-email est passée, il faut également passer --email-config. Un fichier\n"
-"            de gabarit de message peut être donné optionnellement avec --message pour s'assurer du rendu.\n"
+"            Si l'option --test-email est passée, il faut également passer --email. Un gabarit\n"
+"            de courriel peut être donné optionnellement avec --template pour s'assurer du rendu.\n"
 "\n"
 "            Quand la connexion au serveur de messagerie n'est pas testée, il faut nécessairement\n"
-"            passer un fichier de configuration des personnes avec --people ainsi qu'effectuer au\n"
-"            moins une des trois actions possibles parmi afficher (--show), exporter dans un fichier\n"
-"            (--output) ou envoyer le tirage par mail (--email-config).\n"
+"            passer le fichier des personnes avec --people ainsi qu'effectuer au\n"
+"            moins une des trois actions possibles parmi afficher le tirage (--show), l'exporter dans\n"
+"            un fichier (--output) ou l'envoyer par courriel (--email).\n"
 "\n"
 "            Pour plus d'information, voir la documentation.\n"
 "            "
@@ -280,14 +278,14 @@ msgid "Deux personnes (%(name)s) ont le même nom"
 msgstr ""
 
 #, python-format
-msgid "Le fichier de configuration des personnes '%(path)s' n'existe pas"
+msgid "Le fichier de description des personnes '%(path)s' n'existe pas"
 msgstr ""
 
 #, python-format
-msgid "Fichier de configuration des personnes invalide (%(error)s)"
+msgid "Fichier de description des personnes invalide (%(error)s)"
 msgstr ""
 
-msgid "Impossible de déterminer le type du fichier de configuration des personnes"
+msgid "Impossible de déterminer le type du fichier de description des personnes"
 msgstr ""
 
 #, python-format

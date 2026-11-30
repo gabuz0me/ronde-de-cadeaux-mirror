@@ -20,7 +20,9 @@
   <img src="https://raw.githubusercontent.com/gabuz0me/ronde-de-cadeaux-mirror/refs/heads/main/images/en.png" height="30" alt="EN"/>
 </div>
 
-**Ronde de Cadeaux** is an open-source command line interface tool to create *Secret Santa* events where participants are notified by email. The draw can be controlled using constraints, like for instance preventing a person to be assigned a specific person or making sure they can only gift to people in a given group.
+<!--[[[cog from pathlib import Path as P; print(P("docs/tagline.en.md").read_text(encoding="utf-8").strip()) ]]]-->
+**Ronde de Cadeaux** (*gift round*) is an open-source command line interface tool to organize *Secret Santa* events, where participants are randomly assigned a person to gift and can be notified by email of whom they have drawn. The draw can be finely controlled using constraints, such as *groups*, *denylists* or *allowlists*.
+<!--[[[end]]] (sum: omPXggmkPp)-->
 
 <!--[[[cog
 import os; os.environ["COLUMNS"]="80";os.environ["NO_COLOR"]="1";
@@ -28,8 +30,8 @@ from ronde_de_cadeaux import main; os.environ["RONDE_LANG"]="en"
 print("```");main(["--help"]);print("```")
 ]]]-->
 ```
-Usage: ronde [-h] [--version] [-v | -q] [--test-email] [-e FILE] [-m FILE]
-             [-p FILE] [-s] [-o FILE] [--overwrite] [--seed SEED]
+Usage: ronde [-h] [--version] [-v | -q] [-p FILE] [-e FILE] [--test-email]
+             [-t FILE] [-s] [-o FILE] [--overwrite] [--seed SEED]
 
 This program generates random draws for secret gifting cycles, allowing complex
 constraints.
@@ -37,37 +39,36 @@ constraints.
 These draws can be shown, exported or sent by email to the participants.
 
 Options:
-  -h, --help               Show this help message and exit
-  --version                Show program version and exit
-  -v, --verbose            Verbose mode
-  -q, --quiet              Quiet mode
-  --test-email             Send a test email using the sending address to
-                           check the email server configuration
-  -e, --email-config FILE  Email server configuration file, see the
-                           documentation for the schema
-  -m, --message FILE       Template message file for the email (HTML or text,
-                           see the documentation for the formatting)
-  -p, --people FILE        People configuration file (YAML or CSV, see the
-                           documentation for the schema)
-  -s, --show               Show the computed cycle
-  -o, --output FILE        Output file to export the draw
-  --overwrite              Overwrite the output file if it already exists
-  --seed SEED              Random seed for the draw
+  -h, --help           Show this help message and exit
+  --version            Show the program version and exit
+  -v, --verbose        Verbose mode
+  -q, --quiet          Quiet mode
+  -p, --people FILE    People description file (YAML or CSV)
+  -e, --email FILE     Action: Send the draw by email to the participants
+                       using the settings defined in the email server
+                       configuration file
+  --test-email         Change the behaviour of --email: send a test email to
+                       check the configuration
+  -t, --template FILE  Template message file for the email (HTML or text)
+  -s, --show           Action: Show the draw
+  -o, --output FILE    Action: Export the draw in a file
+  --overwrite          Overwrite the output file
+  --seed SEED          Random seed for the draw
 
-The option --email-config requires a template message file to be passed using
---message.
+The --email option requires an email template to be passed via --template,
+unless the connection is being tested with --test-email.
 
-If --test-email is passed, --email-config must be passed too. A template message
-file can also be passed to check final email formatting.
+If --test-email is passed, --email must be passed too. An email template can
+also be passed using --template to check the final email formatting.
 
-When not testing the email server configuration, a people configuration file
-must be passed using --people, and at least one of the three following actions
-must be done among showing the draw (--show), writing it to a file (--output) or
-sending it by email (--email-config).
+When not testing the email server configuration, the people file must be passed
+using --people, and at least one of the following three actions must be
+performed: showing the draw (--show), writing it to a file (--output), or
+sending it by email (--email).
 
 For more information, see the documentation.
 ```
-<!--[[[end]]] (sum: o6/vKP8p+e)-->
+<!--[[[end]]] (sum: leuo3aOX4E)-->
 
 ---
 
@@ -76,7 +77,9 @@ For more information, see the documentation.
   <img src="https://raw.githubusercontent.com/gabuz0me/ronde-de-cadeaux-mirror/refs/heads/main/images/fr.png" height="30" alt="FR"/>
 </div>
 
-**Ronde de Cadeaux** est un outil libre en ligne de commande pour tirer au sort des gens à qui faire des cadeaux façon *Secret Santa* ou *Noël Canadien*, envoyant des courriels aux participant⋅e⋅s pour leur indiquer la personne à régaler. Le tirage peut également être contrôlé par différents mécanismes de contraintes, comme par exemple empêcher une personne de tirer une personne spécifique ou faire en sorte qu'elle en tire une dans un groupe donné.
+<!--[[[cog from pathlib import Path as P; print(P("docs/tagline.fr.md").read_text(encoding="utf-8").strip()) ]]]-->
+**Ronde de Cadeaux** est un outil libre en ligne de commande pour organiser des *Secret Santa* ou *Noël Canadien*, c'est-à-dire un évènement où chaque participant·e pioche au hasard une autre personne et peut recevoir un courriel lui indiquant qui iel devra régaler. Le tirage peut être finement contrôlé par différents mécanismes de contraintes, à savoir les *groupes*, les *listes de rejet* et les *listes d'autorisation*.
+<!--[[[end]]] (sum: R3KCwgdp5j)-->
 
 <!--[[[cog
 import os; os.environ["COLUMNS"]="80";os.environ["NO_COLOR"]="1";
@@ -84,9 +87,9 @@ from ronde_de_cadeaux import main; os.environ["RONDE_LANG"]="fr"
 print("```");main(["--help"]);print("```")
 ]]]-->
 ```
-Utilisation : ronde [-h] [--version] [-v | -q] [--test-email] [-e FICHIER]
-                    [-m FICHIER] [-p FICHIER] [-s] [-o FICHIER] [--overwrite]
-                    [--seed GRAINE]
+Utilisation : ronde [-h] [--version] [-v | -q] [-p FICHIER] [-e FICHIER]
+                    [--test-email] [-t FICHIER] [-s] [-o FICHIER]
+                    [--overwrite] [--seed GRAINE]
 
 Ce programme permet de générer un tirage de gens à qui offrir des cadeaux en
 prenant en compte un système de contraintes complexes.
@@ -94,44 +97,38 @@ prenant en compte un système de contraintes complexes.
 Ces tirages peuvent ensuite être affichés, exportés ou envoyés par courriel.
 
 Options :
-  -h, --help                  Affiche ce message et termine le programme
-  --version                   Affiche le numéro de version et termine le
-                              programme
-  -v, --verbose               Active le mode verbeux
-  -q, --quiet                 Réduit les messages affichés
-  --test-email                Envoie un courriel de test via l'adresse
-                              expéditrice pour vérifier la configuration du
-                              serveur de messagerie
-  -e, --email-config FICHIER  Fichier de configuration du serveur de
-                              messagerie pour l'envoi des courriels, voir la
-                              documentation pour le schéma
-  -m, --message FICHIER       Fichier de gabarit du message envoyé par
-                              courriel (HTML ou texte, voir la documentation
-                              pour le formatage)
-  -p, --people FICHIER        Fichier de configuration des personnes (YAML ou
-                              CSV, voir la documentation pour le schéma)
-  -s, --show                  Affiche la ronde calculée
-  -o, --output FICHIER        Fichier dans lequel exporter le tirage
-  --overwrite                 Force l'écriture dans le fichier de sortie, même
-                              si celui-ci existe déjà
-  --seed GRAINE               Graine aléatoire pour le tirage
+  -h, --help              Affiche ce message et termine le programme
+  --version               Affiche le numéro de version et termine le programme
+  -v, --verbose           Mode verbeux
+  -q, --quiet             Mode silencieux
+  -p, --people FICHIER    Fichier de description des personnes (YAML ou CSV)
+  -e, --email FICHIER     Action : Envoie le tirage par courriel aux
+                          participant·e·s selon les paramètres contenus dans
+                          le fichier de configuration du serveur de messagerie
+  --test-email            Modifie le comportement de --email, envoie un
+                          courriel de test pour vérifier la configuration
+  -t, --template FICHIER  Fichier de gabarit du message envoyé par courriel
+                          (HTML ou texte)
+  -s, --show              Action : Affiche le tirage
+  -o, --output FICHIER    Action : Exporte le tirage dans un fichier
+  --overwrite             Force l'écriture dans le fichier de sortie
+  --seed GRAINE           Graine aléatoire pour le tirage
 
-L'option --email-config nécessite qu'un fichier de gabarit de message soit passé
-avec --message.
+L'option --email nécessite qu'un gabarit de courriel soit passé avec --template
+si la connexion n'est pas testée avec --test-email.
 
-Si l'option --test-email est passée, il faut également passer --email-config. Un
-fichier de gabarit de message peut être donné optionnellement avec --message
-pour s'assurer du rendu.
+Si l'option --test-email est passée, il faut également passer --email. Un
+gabarit de courriel peut être donné optionnellement avec --template pour
+s'assurer du rendu.
 
 Quand la connexion au serveur de messagerie n'est pas testée, il faut
-nécessairement passer un fichier de configuration des personnes avec --people
-ainsi qu'effectuer au moins une des trois actions possibles parmi afficher
-(--show), exporter dans un fichier (--output) ou envoyer le tirage par mail
-(--email-config).
+nécessairement passer le fichier des personnes avec --people ainsi qu'effectuer
+au moins une des trois actions possibles parmi afficher le tirage (--show),
+l'exporter dans un fichier (--output) ou l'envoyer par courriel (--email).
 
 Pour plus d'information, voir la documentation.
 ```
-<!--[[[end]]] (sum: 2K+GOXwJZh)-->
+<!--[[[end]]] (sum: PsJNJHUl8r)-->
 
 ---
 

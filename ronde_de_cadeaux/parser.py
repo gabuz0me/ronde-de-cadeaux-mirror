@@ -13,7 +13,7 @@ from .email import EmailInfo, create_email_info
 from .i18n import _
 from .logger import Color, Style, VerboseQuiet, as_link, capitalize, colored, logger, set_logger_level
 from .people_graph_generation import create_people_and_groups_info
-from .tools import ErrorCode, fill_dedent
+from .tools import ErrorCode, env_no_color_set, fill_dedent
 
 
 # https://www.geeksforgeeks.org/python/argparse-way-to-include-default-values-in-help/
@@ -43,10 +43,15 @@ class CapitalFormatter(RawDescriptionHelpFormatter):
         super().start_section(heading)
 
 
+def _colorize_arguments(text: str) -> str:
+    long_pattern = r"(--[\w-]+)"  # tous les textes de la forme `--longue-option`
+    for pattern in set(re.findall(long_pattern, text)):
+        text = text.replace(pattern, colored(pattern, Color.CYAN, Style.BOLD))
+    return text
+
+
 def _makeParser() -> ArgumentParser:
     """Fabrique et retourne le parser des arguments."""
-    _SEE_SCHEMA = _("voir la documentation pour le schéma")
-
     parser = ArgumentParser(
         formatter_class=lambda prog: CapitalFormatter(
             prog,
@@ -75,51 +80,53 @@ def _makeParser() -> ArgumentParser:
         "-v",
         "--verbose",
         action="store_true",
-        help=_("active le mode verbeux"),
+        help=_("mode verbeux"),
     )
 
     verbose_quiet.add_argument(
         "-q",
         "--quiet",
         action="store_true",
-        help=_("réduit les messages affichés"),
-    )
-
-    parser.add_argument(
-        "--test-email",
-        action="store_true",
-        help=_("envoie un courriel de test via l'adresse expéditrice pour vérifier la configuration du serveur de messagerie"),
-    )
-
-    parser.add_argument(
-        "-e",
-        "--email-config",
-        type=Path,
-        help=_("fichier de configuration du serveur de messagerie pour l'envoi des courriels, %(see_schema)s")
-        % {"see_schema": _SEE_SCHEMA},
-        metavar=_("FICHIER"),
-    )
-
-    parser.add_argument(
-        "-m",
-        "--message",
-        type=Path,
-        help=_("fichier de gabarit du message envoyé par courriel (HTML ou texte, voir la documentation pour le formatage)"),
-        metavar=_("FICHIER"),
+        help=_("mode silencieux"),
     )
 
     parser.add_argument(
         "-p",
         "--people",
         type=Path,
-        help=_("fichier de configuration des personnes (YAML ou CSV, %(see_schema)s)") % {"see_schema": _SEE_SCHEMA},
+        help=_("fichier de description des personnes (YAML ou CSV)"),
+        metavar=_("FICHIER"),
+    )
+
+    parser.add_argument(
+        "-e",
+        "--email",
+        type=Path,
+        help=_("""\
+            action : Envoie le tirage par courriel aux participant·e·s selon les paramètres
+            contenus dans le fichier de configuration du serveur de messagerie
+            """),
+        metavar=_("FICHIER"),
+    )
+
+    parser.add_argument(
+        "--test-email",
+        action="store_true",
+        help=_colorize_arguments(_("modifie le comportement de --email, envoie un courriel de test pour vérifier la configuration")),
+    )
+
+    parser.add_argument(
+        "-t",
+        "--template",
+        type=Path,
+        help=_("fichier de gabarit du message envoyé par courriel (HTML ou texte)"),
         metavar=_("FICHIER"),
     )
 
     parser.add_argument(
         "-s",
         "--show",
-        help=_("affiche la ronde calculée"),
+        help=_("action : Affiche le tirage"),
         action="store_true",
     )
 
@@ -127,14 +134,14 @@ def _makeParser() -> ArgumentParser:
         "-o",
         "--output",
         type=Path,
-        help=_("fichier dans lequel exporter le tirage"),
+        help=_("action : Exporte le tirage dans un fichier"),
         metavar=_("FICHIER"),
     )
 
     parser.add_argument(
         "--overwrite",
         action="store_true",
-        help=_("force l'écriture dans le fichier de sortie, même si celui-ci existe déjà"),
+        help=_("force l'écriture dans le fichier de sortie"),
     )
 
     parser.add_argument(
@@ -149,29 +156,28 @@ def _makeParser() -> ArgumentParser:
     epilog = fill_dedent(
         _(
             """\
-            L'option --email-config nécessite qu'un fichier de gabarit de
-            message soit passé avec --message.
+            L'option --email nécessite qu'un gabarit de courriel soit passé
+            avec --template si la connexion n'est pas testée avec --test-email.
 
-            Si l'option --test-email est passée, il faut également passer --email-config. Un fichier
-            de gabarit de message peut être donné optionnellement avec --message pour s'assurer du rendu.
+            Si l'option --test-email est passée, il faut également passer --email. Un gabarit
+            de courriel peut être donné optionnellement avec --template pour s'assurer du rendu.
 
             Quand la connexion au serveur de messagerie n'est pas testée, il faut nécessairement
-            passer un fichier de configuration des personnes avec --people ainsi qu'effectuer au
-            moins une des trois actions possibles parmi afficher (--show), exporter dans un fichier
-            (--output) ou envoyer le tirage par mail (--email-config).
+            passer le fichier des personnes avec --people ainsi qu'effectuer au
+            moins une des trois actions possibles parmi afficher le tirage (--show), l'exporter dans
+            un fichier (--output) ou l'envoyer par courriel (--email).
 
             Pour plus d'information, voir la documentation.
             """
         )
     )
 
-    long_pattern = r"(--[\w-]+)"  # tous les textes de la forme `--longue-option`
-    for pattern in set(re.findall(long_pattern, epilog)):
-        epilog = epilog.replace(pattern, colored(pattern, Color.CYAN, Style.BOLD))
-    epilog = epilog.replace(
-        _("voir la documentation"),
-        as_link(__homepage__, colored(_("voir la documentation"), Color.BLUE, Style.ITALIC)),
-    )
+    if not env_no_color_set():
+        epilog = _colorize_arguments(epilog)
+        epilog = epilog.replace(
+            _("voir la documentation"),
+            as_link(__homepage__, colored(_("voir la documentation"), Color.BLUE, Style.ITALIC)),
+        )
     parser.epilog = epilog
 
     return parser
@@ -196,10 +202,8 @@ class ParserArgs:
             self.code = code
             super().__init__(*args)
 
-    def __init__(self, *, custom_args: str | list[str] | None = None) -> None:
+    def __init__(self, *, custom_args: list[str] | None = None) -> None:
         parser = _makeParser()
-        if isinstance(custom_args, str):
-            custom_args = custom_args.split()
 
         try:
             args = parser.parse_args(custom_args)  # arguments DIY pour les tests unitaires
@@ -223,14 +227,14 @@ class ParserArgs:
         self.seed: Any | None = args.seed
 
         if args.test_email:
-            if not args.email_config:
+            if not args.email:
                 raise ValueError(_("Fichier de configuration du serveur de messagerie manquant pour le test de connexion"))
             if args.people:
                 create_people_and_groups_info(args.people, check_email_address=True)
 
         # Tirage
         else:
-            if not (args.output or args.show or args.email_config):
+            if not (args.output or args.show or args.email):
                 raise ValueError(
                     _("""\
                     Effectuer au moins une action parmi afficher, écrire dans un fichier ou
@@ -238,9 +242,9 @@ class ParserArgs:
                     """)
                 )
 
-            if args.email_config and not args.message:
+            if args.email and not args.template:
                 raise ValueError(_("Fichier de message manquant pour l'envoi des courriels"))
-            if not args.email_config and args.message:
+            if not args.email and args.template:
                 logger.warning(
                     _("Un fichier de message a été fourni, c'est inutile car aucune action relative aux courriels ne sera effectuée")
                 )
@@ -252,12 +256,12 @@ class ParserArgs:
                 raise ValueError(_("Fichier de sortie déjà existant, utiliser '--overwrite' pour l'écraser"))
 
             try:
-                self.people_and_groups = create_people_and_groups_info(args.people, check_email_address=args.email_config)
+                self.people_and_groups = create_people_and_groups_info(args.people, check_email_address=args.email)
             except (ValueError, FileNotFoundError) as e:
                 raise ValueError(e) from e
 
-        if args.email_config:
+        if args.email:
             try:
-                self.email = create_email_info(args.email_config, args.message, args.test_email)
+                self.email = create_email_info(args.email, args.template, args.test_email)
             except (ValueError, FileNotFoundError) as e:
                 raise ValueError(e) from e

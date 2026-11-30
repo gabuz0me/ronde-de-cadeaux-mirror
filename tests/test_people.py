@@ -108,7 +108,7 @@ class PeopleValidationTest(RondeTest):
         assert alice is not None
 
         self.assertEqual(alice.id, "Alice")
-        self.assertEqual(alice.name, "Alice")
+        self.assertEqual(alice.display_name, "Alice")
         self.assertEqual(alice.nickname, "Alice")
         self.assertIsNone(alice.email)
         self.assertEqual(alice.allowlist, [])
@@ -121,7 +121,7 @@ class PeopleValidationTest(RondeTest):
         assert alice is not None
 
         self.assertEqual(alice.id, "Alice")
-        self.assertEqual(alice.name, "Alice Ecila")
+        self.assertEqual(alice.display_name, "Alice Ecila")
         self.assertEqual(alice.nickname, "Al")
         self.assertEqual(alice.email, "alice@eci.la")
         self.assertEqual(set(alice.allowlist), {"Alice", "Bob"})

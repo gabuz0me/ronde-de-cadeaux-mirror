@@ -15,13 +15,20 @@ from .people_graph_generation import GraphGenerationException, generate_people_g
 from .tools import ErrorCode, compute_hamiltonian_cycle
 
 
-def main(argv: list[str] | None = None) -> ErrorCode:
+def main(argv: str | list[str] | None = None) -> ErrorCode:
     """Point d'entrée de `ronde-de-cadeaux`."""
     email_validator.CHECK_DELIVERABILITY = True
     set_logger_level()  # Initialise le niveau du logger avec DEBUG si la variable `RONDE_DEBUG` vaut 1
     set_app_language(find_user_language())
 
+    return _main(argv)
+
+
+def _main(argv: str | list[str] | None = None) -> ErrorCode:
+    """Point d'entrée sans l'initialisation, pour les tests unitaires par ex."""
     try:
+        if isinstance(argv, str):
+            argv = argv.split()
         args = ParserArgs(custom_args=argv)
     except ParserArgs.NormalExit as e:
         return e.code
@@ -62,8 +69,8 @@ def main(argv: list[str] | None = None) -> ErrorCode:
     draw = get_people_cycle(args.people_and_groups, path)
 
     if args.show or args.output:
-        max_name_length = max(len(p.name) for p, _ in draw)  # Aligner sur le nom le plus long
-        text = "\n".join([f"{gifter.name:>{max_name_length}} → {giftee.name}" for gifter, giftee in draw])
+        max_name_length = max(len(p.display_name) for p, _ in draw)  # Aligner sur le nom le plus long
+        text = "\n".join([f"{gifter.display_name:>{max_name_length}} → {giftee.display_name}" for gifter, giftee in draw])
 
         if args.show:
             print(text)
