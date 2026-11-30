@@ -36,7 +36,7 @@ class PersonLike(Protocol):
     @property
     def id(self) -> str: ...  # noqa
     @property
-    def name(self) -> str: ...  # noqa
+    def display_name(self) -> str: ...  # noqa
     @property
     def nickname(self) -> str: ...  # noqa
     @property
@@ -49,11 +49,11 @@ class PersonLike(Protocol):
 
 class PersonTuple(NamedTuple):  # noqa
     id: str
-    name: str
+    display_name: str
     nickname: str
-    email: str | None
-    allowlist: list[str]
-    denylist: list[str]
+    email: str | None = None
+    allowlist: list[str] = []
+    denylist: list[str] = []
 
 
 class Person:
@@ -68,14 +68,14 @@ class Person:
         return f"Person:{self.id}"
 
     @property
-    def name(self) -> str:
+    def display_name(self) -> str:
         """Renvoie le nom à afficher s'il existe, ou le nom classique à défaut."""
         return self._data.display_name or self.id
 
     @property
     def nickname(self) -> str:
         """Renvoie le surnom s'il existe, ou le nom à défaut."""
-        return self._data.nickname or self.name
+        return self._data.nickname or self.display_name
 
     @property
     def email(self) -> str | None:
@@ -161,7 +161,7 @@ def create_people_and_groups_info(people_path: Path, check_email_address: bool =
       - `FileNotFoundError` if one of the files doesn't exist.
     """
     if not people_path.exists():
-        raise FileNotFoundError(_("Le fichier de configuration des personnes '%(path)s' n'existe pas") % {"path": people_path})
+        raise FileNotFoundError(_("Le fichier de description des personnes '%(path)s' n'existe pas") % {"path": people_path})
 
     ext = people_path.suffix
     with open(people_path, "r", encoding="utf-8") as f:
@@ -169,12 +169,12 @@ def create_people_and_groups_info(people_path: Path, check_email_address: bool =
             try:
                 people_data = unique_safe_load(f)
             except (yaml.YAMLError, UniquenessError) as e:
-                raise ValueError(_("Fichier de configuration des personnes invalide (%(error)s)") % {"error": e}) from e
+                raise ValueError(_("Fichier de description des personnes invalide (%(error)s)") % {"error": e}) from e
         elif ext in [".csv", ".txt"]:
             r = csv.reader(f, delimiter=CSV_DELIMITER)
             people_data = _csv_list_to_data(list(r))
         else:
-            raise ValueError(_("Impossible de déterminer le type du fichier de configuration des personnes"))
+            raise ValueError(_("Impossible de déterminer le type du fichier de description des personnes"))
 
     return _create_people_and_groups_info(people_data, check_email_address)
 
@@ -184,7 +184,7 @@ def _create_people_and_groups_info(people_data: Any, check_email_address: bool =
     try:
         people = from_dict(data_class=_PeopleModel, data=people_data)
     except Exception as e:
-        raise ValueError(_("Fichier de configuration des personnes invalide (%(error)s)") % {"error": _("non conforme au schéma")}) from e
+        raise ValueError(_("Fichier de description des personnes invalide (%(error)s)") % {"error": _("non conforme au schéma")}) from e
 
     if check_email_address:
         for id_, person in people.people.items():

@@ -1,47 +1,46 @@
 from base import RondeTest
 
+from ronde_de_cadeaux.cli import _main as main  # On ne set pas `email_validator.CHECK_DELIVERABILITY = True`
 from ronde_de_cadeaux.parser import ParserArgs
+from ronde_de_cadeaux.tools import ErrorCode
 
 
 class ParserTest(RondeTest):
     def test_email_test_no_auth(self):
-        with self.assertRaises(ValueError):
-            _ = ParserArgs(custom_args="--test-email")
+        self.assertEqual(main("--test-email"), ErrorCode.ERROR_ARGPARSE)
 
     def test_at_least_one_action(self):
-        with self.assertRaises(ValueError):
-            _ = ParserArgs(custom_args=["--people", self.example_people_yaml])
+        self.assertEqual(main(argv=["--people", self.example_people_yaml]), ErrorCode.ERROR_ARGPARSE)
 
     def test_auth_no_message(self):
-        with self.assertRaises(ValueError):
-            _ = ParserArgs(custom_args=["--email-config", self.example_email_config])
+        self.assertEqual(main(argv=["--email", self.example_email_config]), ErrorCode.ERROR_ARGPARSE)
 
     def test_no_input_file(self):
-        with self.assertRaises(ValueError):
-            _ = ParserArgs(custom_args="--show")
+        self.assertEqual(main(argv="--show"), ErrorCode.ERROR_ARGPARSE)
 
     def test_already_existing_file(self):
-        with self.assertRaises(ValueError):
-            _ = ParserArgs(custom_args=["--people", self.example_people_yaml, "--output", self.get_existing_file(".txt")])
+        self.assertEqual(
+            main(argv=["--people", self.example_people_yaml, "--output", self.get_existing_file(".txt")]), ErrorCode.ERROR_ARGPARSE
+        )
 
     def test_non_existing_files(self):
-        with self.assertRaises(ValueError):
-            _ = ParserArgs(custom_args=["--test-email", "--email-config", self.get_non_existing_file(".yaml")])
+        self.assertEqual(main(argv=["--test-email", "--email", self.get_non_existing_file(".yaml")]), ErrorCode.ERROR_ARGPARSE)
 
-        with self.assertRaises(ValueError):
-            _ = ParserArgs(custom_args=["--people", self.get_non_existing_file(".yaml"), "--show"])
+        self.assertEqual(main(argv=["--people", self.get_non_existing_file(".yaml"), "--show"]), ErrorCode.ERROR_ARGPARSE)
 
     def test_test_email_with_people(self):
-        with self.assertRaises(ValueError):
-            _ = ParserArgs(
-                custom_args=[
+        self.assertEqual(
+            main(
+                argv=[
                     "--test-email",
-                    "--email-config",
+                    "--email",
                     self.example_email_config,
                     "--people",
                     self.example_people_csv,
                 ]
-            )
+            ),
+            ErrorCode.ERROR_ARGPARSE,
+        )
 
     def test_correct_arguments_yaml(self):
         output = self.get_existing_file(".txt")
@@ -52,9 +51,9 @@ class ParserTest(RondeTest):
                 "--output",
                 output,
                 "--overwrite",
-                "--email-config",
+                "--email",
                 self.example_email_config,
-                "--message",
+                "--template",
                 self.example_message_html,
                 "--show",
                 "--seed",
@@ -76,7 +75,7 @@ class ParserTest(RondeTest):
                 self.example_people_csv,
                 "--output",
                 output,
-                "--message",
+                "--template",
                 self.example_message_html,
                 "--show",
             ]

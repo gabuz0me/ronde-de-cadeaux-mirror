@@ -9,9 +9,9 @@
             "args": [
                 "--help",
                 "--test-email",
-                "--email-config",
+                "--email",
                 "./private/email_auth.yaml",
-                "--message",
+                "--template",
                 "./private/message.html",
                 "--people",
                 "./private/people.yaml",

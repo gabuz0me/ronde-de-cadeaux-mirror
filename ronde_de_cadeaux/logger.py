@@ -6,7 +6,6 @@ sémantique sur l'information véhiculée.
 """
 
 import logging
-import os
 import re
 import sys
 from enum import IntEnum
@@ -14,7 +13,7 @@ from typing import NamedTuple, override
 
 import colorlog
 
-from .tools import fill_dedent
+from .tools import env_no_color_set, env_ronde_debug_set, fill_dedent
 
 
 class _FillDedentFormatter(colorlog.ColoredFormatter):
@@ -46,7 +45,7 @@ VerboseQuiet = NamedTuple("VerboseQuiet", [("verbose", bool), ("quiet", bool)])
 def set_logger_level(verbose_quiet: VerboseQuiet | None = None) -> None:
     """En fonction des arguments du parser et de la variable d'environnement `RONDE_DEBUG`, ajuste le niveau du logger."""
     global logger
-    if os.environ.get("RONDE_DEBUG", "0") != "0":
+    if env_ronde_debug_set():
         logger.setLevel(logging.DEBUG)
     elif verbose_quiet:
         assert not (verbose_quiet.verbose and verbose_quiet.quiet)
@@ -83,7 +82,7 @@ class Style(IntEnum):
 
 def colored(text: str, color: Color, style: Style = Style.NORMAL) -> str:
     """Colore le texte."""
-    if os.environ.get("NO_COLOR", "0") != "0":
+    if env_no_color_set():
         return text
     return f"\033[{style};{color}m{text}\033[0m"
 
@@ -93,7 +92,7 @@ def as_link(uri: str, text: str | None = None) -> str:
     R"""Lien dans le terminal \o/."""
     if text is None:
         text = uri
-    if os.environ.get("NO_COLOR", "0") != "0":
+    if env_no_color_set():
         return text
     parameters = ""
     # OSC 8 ; params ; URI ST <name> OSC 8 ;; ST
@@ -102,7 +101,7 @@ def as_link(uri: str, text: str | None = None) -> str:
 
 _ANSI_BEGIN_COLOR = r"\033\[[0-9;]*m"
 _ANSI_BEGIN_URI = r"\033\]8;[0-9]*;[^\033]*\033\\"
-_ANSI_ESCAPE = re.compile(f"{_ANSI_BEGIN_COLOR}|{_ANSI_BEGIN_URI}")
+_ANSI_ESCAPE = re.compile(rf"\s+|{_ANSI_BEGIN_COLOR}|{_ANSI_BEGIN_URI}", flags=re.MULTILINE)
 
 
 def capitalize(text: str) -> str:

@@ -34,6 +34,7 @@ dev = [
     "build",     # construction du whl tout ça
     "cogapp",    # création de la partie --help du readme
     "twine",     # téléversement sur PyPI
+    "ipykernel", # j'aime bien
 ]
 jupyter = ["ipykernel"]
 quality = [

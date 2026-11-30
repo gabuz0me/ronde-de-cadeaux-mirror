@@ -1,0 +1,1 @@
+**Ronde de Cadeaux** (*gift round*) is an open-source command line interface tool to organize *Secret Santa* events, where participants are randomly assigned a person to gift and can be notified by email of whom they have drawn. The draw can be finely controlled using constraints, such as *groups*, *denylists* or *allowlists*.
