@@ -120,7 +120,7 @@ Pour plus d'information, voir la documentation.
 > - **[Effectuer un tirage](#-effectuer-un-tirage)**.
 > - **[Tester la configuration du serveur de messagerie](#️-tester-la-configuration-du-serveur-de-messagerie)**.
 
-> [!NOTE]
+> [!NOTE] Note
 > Cet outil utilise trois fichiers de configuration détaillés [plus bas](#-format-des-différents-fichiers-dentrée) qu'on appellera pour faire court dans le reste de ce document :
 > - Le *[fichier de description des personnes](#-le-fichier-de-description-des-personnes)*, ou **fichier des personnes**,
 > - Le *[fichier de configuration du serveur de messagerie](#-le-fichier-de-configuration-du-serveur-de-messagerie)*, ou **fichier serveur**,

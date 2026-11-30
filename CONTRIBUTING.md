@@ -49,8 +49,8 @@ basedpyright # S'assurer que le static type checker ne détecte aucune anomalie
 ```
 
 <!-- Logos CC BY-SA 4.0 @psergiojr found on https://github.com/VSCodium/icons -->
-> [!NOTE] <img src="https://raw.githubusercontent.com/VSCodium/icons/refs/heads/main/icons/linux/circle1/blue1/paulo22s.png" height="12"> VSCodium le S <img src="https://raw.githubusercontent.com/VSCodium/icons/refs/heads/main/icons/linux/circle1/blue1/paulo22s.png" height="12">
-> Encore une fois le mieux c'est de vérifier en temps réel où en est le projet avec VSCodium ou autre parce que c'est quand même vachement pratique et que j'ai fait le projet avec ça donc les outils sont là.
+> [!NOTE] VSCodium le S
+> Encore une fois le mieux c'est de vérifier en temps réel où en est le projet avec <img src="https://raw.githubusercontent.com/VSCodium/icons/refs/heads/main/icons/linux/circle1/blue1/paulo22s.png" height="12"> VSCodium <img src="https://raw.githubusercontent.com/VSCodium/icons/refs/heads/main/icons/linux/circle1/blue1/paulo22s.png" height="12"> ou autre parce que c'est quand même vachement pratique et que j'ai fait le projet avec ça donc les outils sont là voilà.
 
 ### Traduire le projet (i18n)
 
@@ -63,7 +63,7 @@ Des bouts de Readme sont générés automatiquement avec [`cog`](https://cog.rea
 > [!TIP] Astuce
 > La tâche "*Babel n' Cog*" lance les opérations relatives à l'i18n et lance cog ensuite.
 
-### TODO
+### TODO
 
 *Notes pour moi-même, par ordre de priorité :*
 
