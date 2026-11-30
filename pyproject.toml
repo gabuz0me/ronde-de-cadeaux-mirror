@@ -63,10 +63,11 @@ include = [ # Penser à rajouter ici d'éventuels nouveaux fichiers utiles
     "/LICENSE",
     "/README-en.md",
     "/README.md",
-    "/examples",
+    "/docs/",
+    "/examples/",
     "/ronde_de_cadeaux/",
     "/scripts/",
-    "/tests",
+    "/tests/",
 ]
 exclude = ["*.mo"]
 
